@@ -1,6 +1,10 @@
 import axios from "axios";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+// Resolve API base URL in this order:
+// 1. runtime `window.__API_URL__` (can be injected by a small `env.js` served alongside app)
+// 2. build-time Vite env `import.meta.env.VITE_API_URL`
+// 3. local fallback `http://localhost:5000`
+const API_BASE = (typeof window !== "undefined" && window.__API_URL__) || import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const api = axios.create({
   baseURL: API_BASE,
